@@ -1,0 +1,669 @@
+/* =========================================================
+   方案 A：新国潮高奢黑金 · 极简金丝建筑窗棂卡牌体系
+   - 95%+ 全画幅通透，彻底去除老土厚重相框
+   - 独立矢量金丝卡框 + 黑曜石磨砂底栏 + 羽化竖排书法题签
+   ========================================================= */
+
+.sg-card-perspective {
+  perspective: 960px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.sg-card-root {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --px: 0px;
+  --py: 0px;
+  --tier-line: rgba(212, 216, 224, 0.34);
+  --tier-accent: #d4d8e0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  cursor: pointer;
+  background: #0b0b0e;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.72);
+}
+
+.sg-card-root.interacting {
+  transition: transform 0.04s linear;
+}
+
+.sg-card-root.craft-0 {
+  --tier-line: rgba(206, 212, 222, 0.32);
+  --tier-accent: #ced4de;
+}
+
+.sg-card-root.craft-1 {
+  --tier-line: rgba(229, 200, 138, 0.45);
+  --tier-accent: #e5c88a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.76), 0 0 14px rgba(213, 177, 106, 0.16);
+}
+
+.sg-card-root.craft-2 {
+  --tier-line: rgba(123, 212, 199, 0.52);
+  --tier-accent: #82ddd0;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8), 0 0 18px rgba(123, 212, 199, 0.24);
+}
+
+.sg-card-root.craft-3 {
+  --tier-line: rgba(235, 193, 101, 0.68);
+  --tier-accent: #f3cb72;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.84), 0 0 22px rgba(235, 193, 101, 0.32);
+}
+
+.sg-card-root.craft-4 {
+  --tier-line: rgba(240, 198, 110, 0.82);
+  --tier-accent: #ffe29a;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.88),
+    0 0 26px rgba(238, 186, 86, 0.42),
+    0 0 14px rgba(124, 226, 212, 0.28);
+}
+
+.sg-card-root.grade-10 {
+  box-shadow:
+    0 0 0 1px rgba(200, 50, 38, 0.78),
+    0 0 24px rgba(200, 50, 38, 0.35),
+    0 16px 32px rgba(0, 0, 0, 0.88);
+}
+
+/* 6 款皮肤专属黑曜底光、底栏质感与活体动效 */
+.sg-card-root.skin-inkblade {
+  --tier-line: rgba(230, 235, 245, 0.58);
+  --tier-accent: #eef2fa;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(200, 50, 38, 0.22);
+}
+
+.sg-card-root.skin-inkblade .sg-obsidian-footer {
+  background: linear-gradient(90deg, rgba(12, 13, 17, 0.88), rgba(24, 14, 15, 0.82));
+  border-top: 1.5px solid rgba(232, 238, 248, 0.55);
+}
+
+.sg-card-root.skin-celadon {
+  --tier-line: rgba(130, 221, 208, 0.68);
+  --tier-accent: #90e8dc;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(126, 213, 200, 0.28);
+}
+
+.sg-card-root.skin-celadon .sg-obsidian-footer {
+  background: linear-gradient(180deg, rgba(14, 34, 34, 0.78), rgba(8, 18, 19, 0.88));
+  border-top: 1.5px solid rgba(164, 238, 228, 0.65);
+  border-radius: 3px;
+}
+
+.sg-card-root.skin-celestial {
+  --tier-line: rgba(167, 194, 246, 0.65);
+  --tier-accent: #d2e0ff;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.86), 0 0 22px rgba(118, 156, 238, 0.3);
+}
+
+.sg-card-root.skin-celestial .sg-obsidian-footer {
+  background: linear-gradient(180deg, rgba(14, 22, 46, 0.84), rgba(8, 11, 22, 0.92));
+  border-top: 1.5px solid rgba(232, 199, 122, 0.68);
+}
+
+.sg-card-root.skin-palace {
+  --tier-line: rgba(244, 209, 124, 0.78);
+  --tier-accent: #f6da8d;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.88), 0 0 22px rgba(200, 50, 38, 0.34);
+}
+
+.sg-card-root.skin-palace .sg-obsidian-footer {
+  background: linear-gradient(180deg, rgba(72, 14, 11, 0.86), rgba(26, 7, 6, 0.94));
+  border-top: 1.5px solid #f2cc72;
+}
+
+.sg-card-root.skin-ember {
+  --tier-line: rgba(255, 158, 54, 0.78);
+  --tier-accent: #ffd278;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.92), 0 0 26px rgba(238, 92, 34, 0.38);
+}
+
+.sg-card-root.skin-ember .sg-obsidian-footer {
+  background: linear-gradient(180deg, rgba(32, 15, 10, 0.88), rgba(14, 8, 7, 0.95));
+  border-top: 1.5px solid #ff9e36;
+}
+
+/* 实绘局部高定材质贴片层（置于活体光效之下、卡图之上，零绿边真肌理） */
+.sg-painted-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 9;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+}
+
+/* 活体卡框微动效（星盘自转 / 熔岩呼吸 / 玉釉流光 / 刀锋闪光） */
+@keyframes astrolabeSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes astrolabeSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes magmaPulse {
+  0%, 100% { opacity: 0.74; filter: brightness(0.95); }
+  50% { opacity: 1; filter: brightness(1.32); }
+}
+
+@keyframes jadeShimmer {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.58; }
+  50% { opacity: 1; }
+}
+
+@keyframes bladeGlint {
+  0%, 100% { opacity: 0.52; }
+  45% { opacity: 1; }
+}
+
+.anim-astrolabe-cw { animation: astrolabeSpinCW 28s linear infinite; }
+.anim-astrolabe-ccw { animation: astrolabeSpinCCW 20s linear infinite; }
+.anim-magma-pulse { animation: magmaPulse 2.6s ease-in-out infinite; }
+.anim-jade-shimmer { animation: jadeShimmer 3.4s ease-in-out infinite; }
+.anim-star-twinkle { animation: starTwinkle 2.8s ease-in-out infinite; }
+.anim-blade-glint { animation: bladeGlint 3.2s ease-in-out infinite; }
+
+.sg-card-root.frame-only.skin-celadon .sg-art-window {
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(130, 221, 208, 0.16) 0%, transparent 52%),
+    radial-gradient(circle at 50% 34%, #142224 0%, #0b1112 62%, #06090a 100%);
+}
+
+.sg-card-root.frame-only.skin-celestial .sg-art-window {
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(167, 188, 232, 0.18) 0%, transparent 52%),
+    radial-gradient(circle at 50% 34%, #151929 0%, #0b0d14 62%, #06070b 100%);
+}
+
+.sg-card-root.frame-only.skin-palace .sg-art-window {
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(212, 58, 46, 0.18) 0%, transparent 52%),
+    radial-gradient(circle at 50% 34%, #241214 0%, #110a0b 62%, #080506 100%);
+}
+
+.sg-card-root.frame-only.skin-ember .sg-art-window {
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(245, 152, 61, 0.2) 0%, transparent 52%),
+    radial-gradient(circle at 50% 34%, #241710 0%, #110b08 62%, #080605 100%);
+}
+
+.sg-card-root.frame-only.skin-inkblade .sg-art-window {
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(235, 240, 248, 0.15) 0%, transparent 52%),
+    radial-gradient(circle at 50% 34%, #1c1d22 0%, #0d0e11 62%, #060708 100%);
+}
+
+/* ===== Layer 1：100% 全画幅独立卡图视窗（完全解耦 · 单图零重影） ===== */
+.sg-art-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0c0c0f;
+  z-index: 1;
+}
+
+/* 纯卡框展示态：高奢哑光黑曜石碳纹展板，让极细金丝与光效纤毫毕现 */
+.sg-card-root.frame-only .sg-art-window {
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(240, 212, 152, 0.13) 0%, transparent 52%),
+    radial-gradient(circle at 50% 34%, #1a1b20 0%, #0d0d10 62%, #070709 100%);
+}
+
+.sg-card-root.frame-only .sg-art-window::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sg-card-art-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  transition: transform 0.14s ease-out;
+  pointer-events: none;
+}
+
+.craft-0 .sg-card-art-layer {
+  filter: saturate(0.92) contrast(1.03);
+}
+
+.craft-1 .sg-card-art-layer {
+  filter: saturate(1.06) contrast(1.05);
+}
+
+.craft-2 .sg-card-art-layer,
+.craft-3 .sg-card-art-layer,
+.craft-4 .sg-card-art-layer {
+  transform: scale(1.07) translate3d(var(--px), var(--py), 0);
+  filter: saturate(1.12) contrast(1.06);
+}
+
+/* 极克制羽化墨影（只托住左上题名与底部，绝不遮暗画面中央） */
+.sg-art-ink-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 46% 50% at 14% 16%, rgba(8, 8, 10, 0.62) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(8, 8, 10, 0.24) 0%, rgba(8, 8, 10, 0) 20%, rgba(8, 8, 10, 0) 68%, rgba(7, 7, 9, 0.82) 100%);
+}
+
+.sg-card-root.frame-only .sg-art-ink-mask {
+  opacity: 0.35;
+}
+
+/* ===== Layer 2：物理光学材质层（金属反光 / 螺钿釉光 / 24K扫光 / 黑金全息） ===== */
+.sg-card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(255, 248, 228, 0.68) 0%,
+    rgba(130, 221, 208, 0.22) 30%,
+    transparent 62%
+  );
+  opacity: 0.82;
+}
+
+.sg-card-gold-sweep {
+  position: absolute;
+  inset: -45%;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    118deg,
+    transparent 42%,
+    rgba(243, 203, 114, 0.16) 48%,
+    rgba(255, 248, 220, 0.56) 50%,
+    rgba(235, 193, 101, 0.16) 52%,
+    transparent 58%
+  );
+  mix-blend-mode: screen;
+  animation: goldSweep 4.2s ease-in-out infinite;
+}
+
+@keyframes goldSweep {
+  0% { transform: translateX(-65%) rotate(6deg); }
+  56%, 100% { transform: translateX(72%) rotate(6deg); }
+}
+
+.sg-card-holo-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(
+      128deg,
+      rgba(239, 194, 100, 0.24) 0%,
+      rgba(124, 226, 212, 0.24) 16%,
+      rgba(232, 118, 92, 0.2) 32%,
+      rgba(245, 232, 198, 0.24) 48%,
+      rgba(239, 194, 100, 0.24) 64%
+    ),
+    radial-gradient(
+      circle at var(--mx) var(--my),
+      rgba(255, 250, 235, 0.54) 0%,
+      rgba(130, 224, 210, 0.22) 34%,
+      transparent 65%
+    );
+  background-size: 220% 220%, 100% 100%;
+  background-position: var(--mx) var(--my), center;
+  mix-blend-mode: color-dodge;
+  opacity: 0.62;
+  animation: motherOfPearl 5.6s ease-in-out infinite alternate;
+}
+
+@keyframes motherOfPearl {
+  0% { filter: hue-rotate(-8deg) saturate(1.05); }
+  100% { filter: hue-rotate(20deg) saturate(1.22); }
+}
+
+.sg-card-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ===== Layer 3：独立高精度矢量「极简金丝·建筑窗棂」卡框层 ===== */
+.sg-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 纯卡框鉴赏态：中央微弱建筑标尺说明 */
+.sg-frame-only-center {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding-bottom: 14%;
+}
+
+.sg-frame-only-seal {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--tier-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--tier-accent);
+  background: rgba(14, 14, 18, 0.62);
+  margin-bottom: 8px;
+}
+
+.sg-frame-only-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #f3efe6;
+}
+
+.sg-frame-only-sub {
+  margin-top: 3px;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  color: #8c8982;
+  text-transform: uppercase;
+}
+
+/* ===== Layer 4：高定杂志感信息排布（无笨重黑盒子） ===== */
+
+/* 左上角：朱砂微印 + 羽化大字竖排姓名（直接浮于画面之上） */
+.sg-signature-col {
+  position: absolute;
+  top: 7.5%;
+  left: 7.5%;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.sg-dynasty-seal {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #fff6ea;
+  background: #c83226;
+  border: 1px solid rgba(255, 228, 196, 0.55);
+  border-radius: 1.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.sg-vertical-name {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fbf7ef;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.96),
+    0 0 2px rgba(0, 0, 0, 0.9);
+  line-height: 1;
+}
+
+/* 右上角：克制品阶微标 + 觉醒称号 + 限量钢印号 */
+.sg-right-tags {
+  position: absolute;
+  top: 6.2%;
+  right: 6.8%;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.sg-grade-pill {
+  padding: 2px 6px;
+  font-family: var(--font-serif);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #f4efe4;
+  background: rgba(11, 11, 14, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--tier-line);
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sg-grade-pill.perfect {
+  background: rgba(164, 34, 24, 0.88);
+  border-color: #f3cb72;
+  color: #fff5dc;
+}
+
+.sg-rare-title-tag {
+  padding: 1.5px 6px;
+  font-family: var(--font-serif);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  background: rgba(14, 14, 18, 0.8);
+  border-right: 2px solid #c83226;
+  border-top: 1px solid rgba(235, 193, 101, 0.45);
+  border-bottom: 1px solid rgba(235, 193, 101, 0.45);
+  border-left: 1px solid rgba(235, 193, 101, 0.25);
+  color: #f6dc9c;
+}
+
+.sg-serial-plate {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 1px 5px;
+  background: rgba(10, 10, 12, 0.78);
+  border: 1px solid rgba(235, 193, 101, 0.5);
+  color: #f3d58e;
+}
+
+.sg-overlay-badge {
+  padding: 1.5px 6px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: #c83226;
+  border: 1px solid rgba(255, 224, 174, 0.65);
+  color: #fff8ee;
+  border-radius: 2px;
+}
+
+/* 底部极薄黑曜石磨砂底栏（占高 ~14%，高级现代卡片质感） */
+.sg-obsidian-footer {
+  position: absolute;
+  left: 3.4%;
+  right: 3.4%;
+  bottom: 3.4%;
+  z-index: 14;
+  padding: 5px 7px 5px;
+  background: rgba(10, 10, 13, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--tier-line);
+  pointer-events: none;
+}
+
+.sg-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.sg-card-affix-chip {
+  padding: 1px 5px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  color: #dcd7cc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 68%;
+}
+
+.sg-card-affix-chip.gold {
+  background: rgba(229, 200, 138, 0.14);
+  border-color: rgba(229, 200, 138, 0.55);
+  color: #f4dca2;
+}
+
+.sg-card-affix-chip.mythic {
+  background: rgba(200, 50, 38, 0.28);
+  border-color: rgba(243, 203, 114, 0.78);
+  color: #ffeec8;
+}
+
+.sg-card-stars {
+  color: #e8c77a;
+  font-size: 9px;
+  letter-spacing: 0.6px;
+}
+
+.sg-footer-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 600;
+  color: #c8c3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 紧凑小卡模式 */
+.sg-card-root.compact .sg-vertical-name { font-size: 13px; letter-spacing: 1.5px; }
+.sg-card-root.compact .sg-dynasty-seal { width: 14px; height: 14px; font-size: 8.5px; }
+.sg-card-root.compact .sg-grade-pill { font-size: 8px; padding: 1px 4px; }
+.sg-card-root.compact .sg-rare-title-tag { font-size: 7.5px; padding: 1px 4px; }
+.sg-card-root.compact .sg-obsidian-footer { padding: 3.5px 5px; }
+.sg-card-root.compact .sg-card-affix-chip { font-size: 7.5px; padding: 0.5px 3.5px; }
+.sg-card-root.compact .sg-footer-stats { font-size: 8px; }
+.sg-card-root.compact .sg-frame-only-seal { width: 24px; height: 24px; font-size: 11px; margin-bottom: 4px; }
+.sg-card-root.compact .sg-frame-only-title { font-size: 10px; letter-spacing: 1.5px; }
+.sg-card-root.compact .sg-frame-only-sub { font-size: 7.5px; }
+
+/* ===== 翻卡 3D 容器（极简黑金卡背） ===== */
+.flip-slot {
+  perspective: 1000px;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-inner.revealed { transform: rotateY(180deg); }
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 6px;
+}
+
+.flip-back {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(229, 200, 138, 0.14), rgba(11, 11, 14, 0.98) 70%);
+  border: 1px solid rgba(229, 200, 138, 0.36);
+  box-shadow: inset 0 0 0 6px #0b0b0e, inset 0 0 0 6.8px rgba(229, 200, 138, 0.2), 0 12px 24px rgba(0, 0, 0, 0.72);
+}
+
+.flip-back.preview-sr {
+  border-color: rgba(123, 212, 199, 0.72);
+  box-shadow: 0 0 18px rgba(123, 212, 199, 0.35), inset 0 0 0 6px #0b0b0e, inset 0 0 0 6.8px rgba(123, 212, 199, 0.35);
+}
+
+.flip-back.preview-ssr {
+  border-color: #f3cb72;
+  box-shadow: 0 0 24px rgba(235, 193, 101, 0.55), inset 0 0 0 6px #0b0b0e, inset 0 0 0 6.8px rgba(243, 203, 114, 0.45);
+  animation: ssrPulse 1.4s ease-in-out infinite;
+}
+
+.flip-back.preview-holo {
+  border-color: #e8765c;
+  box-shadow: 0 0 28px rgba(232, 118, 92, 0.6), 0 0 16px rgba(124, 226, 212, 0.45);
+  animation: ssrPulse 1s ease-in-out infinite;
+}
+
+.flip-front { transform: rotateY(180deg); }
+
+@keyframes ssrPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
